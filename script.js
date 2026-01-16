@@ -113,9 +113,17 @@ console.table(teams);
 // genera numeri random per "punti fatti" e "falli subiti"
 console.log(`genera numeri random per "punti fatti" e "falli subiti"`);
 for (const team of teams) {
-  team.pointsEarned = randomNumber(114); // limite teorico
-  team.foulsWon = randomNumber(2394); // limite teorico
+  team.pointsEarned = randomNumber(95, 25); // limite teorico
+  team.foulsWon = randomNumber(500); // limite teorico
 }
+console.table(teams);
 
 // crea una copia che abbia solo gli attributi "nome" e "falli subiti"
-console.table(teams);
+const teamsNamesAndFouls = [];
+for (const team of teams) {
+  teamsNamesAndFouls.push({
+    name: team.name,
+    foulsWon: team.foulsWon,
+  });
+}
+console.table(teamsNamesAndFouls);
