@@ -1,22 +1,9 @@
 /**
- * To Do:
- *
  * Snack1
  * - crea array di bici da corsa:
  *      - nome
  *      - peso
  * - stampa a Schermo la bici con peso minore
- *
- * Snack2
- * - crea array di squadre da calcio:
- *      - nome -> richiesta
- *      - punti fatti = 0
- *      - falli subiti = 0
- * - genera numeri random per "punti fatti" e "falli subiti"
- * - crea una copia che abbia solo gli attributi "nome" e "falli subiti"
- * - stampa tutto in console
- *
- * Bonus: riscrivi le funzioni usando "map", "filter" e "reduce".
  */
 
 // funzione che genera un numero casuale
@@ -27,7 +14,7 @@ function randomNumber(max, min = 0) {
 
 // funzione che genera un array di oggetti "bici"
 function bikesGenerator(
-  quantity,
+  count,
   minWeight = 8,
   maxWeight = 30,
   names = [
@@ -43,14 +30,12 @@ function bikesGenerator(
   ]
 ) {
   // error handling
-  if (quantity > names.length) {
-    throw new Error(`quantity needs to be lower than ${names.length}`);
+  if (count > names.length) {
+    throw new Error(`count needs to be lower than ${names.length}`);
   }
 
   const bikes = [];
-
-  // actual function logic
-  for (let i = 0; i < quantity; i++) {
+  for (let i = 0; i < count; i++) {
     const name = names.splice(randomNumber(names.length), 1).toString();
     const weight = randomNumber(maxWeight, minWeight);
     bikes.push({
@@ -75,3 +60,62 @@ for (const bike of bikes) {
   }
 }
 console.log(lightestBike);
+
+/**
+ * Snack2
+ * - crea array di squadre da calcio:
+ *      - nome -> richiesta
+ *      - punti fatti = 0
+ *      - falli subiti = 0
+ * - genera numeri random per "punti fatti" e "falli subiti"
+ * - crea una copia che abbia solo gli attributi "nome" e "falli subiti"
+ * - stampa tutto in console
+ *
+ * Bonus: riscrivi le funzioni usando "map", "filter" e "reduce".
+ */
+
+const names = [
+  "Inter",
+  "Milan",
+  "Juventus",
+  "Napoli",
+  "Roma",
+  "Atalanta",
+  "Fiorentina",
+  "Lazio",
+  "Bologna",
+  "Torino",
+  "Udinese",
+  "Genoa",
+  "Cagliari",
+  "Lecce",
+  "Verona",
+  "Como",
+  "Parma",
+  "Sassuolo",
+  "Cremonese",
+  "Pisa",
+];
+
+// crea array di squadre da calcio
+console.log(`crea array di squadre da calcio`);
+const teams = [];
+
+for (let i = 0; i < 10; i++) {
+  teams.push({
+    name: names.splice(randomNumber(names.length), 1).toString(),
+    pointsEarned: 0,
+    foulsWon: 0,
+  });
+}
+console.table(teams);
+
+// genera numeri random per "punti fatti" e "falli subiti"
+console.log(`genera numeri random per "punti fatti" e "falli subiti"`);
+for (const team of teams) {
+  team.pointsEarned = randomNumber(114); // limite teorico
+  team.foulsWon = randomNumber(2394); // limite teorico
+}
+
+// crea una copia che abbia solo gli attributi "nome" e "falli subiti"
+console.table(teams);
