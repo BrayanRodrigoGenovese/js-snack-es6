@@ -19,8 +19,9 @@
  * Bonus: riscrivi le funzioni usando "map", "filter" e "reduce".
  */
 
-// funzione che genera un array di oggetti "bici"
+// funzione che genera un numero casuale
 function randomNumber(min = 0, max) {
+  if (max < min) throw new Error("`max` deve essere maggiore di `min`");
   return Math.floor(Math.random() * (max - min) + min);
 }
 
