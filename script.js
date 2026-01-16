@@ -20,8 +20,8 @@
  */
 
 // funzione che genera un numero casuale
-function randomNumber(min = 0, max) {
-  if (max < min) throw new Error("`max` deve essere maggiore di `min`");
+function randomNumber(max, min = 0) {
+  if (max < min) throw new Error(`inserisci in ordine massimo e minimo`);
   return Math.floor(Math.random() * (max - min) + min);
 }
 
