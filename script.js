@@ -25,13 +25,11 @@ function randomNumber(max, min = 0) {
   return Math.floor(Math.random() * (max - min) + min);
 }
 
-// funzione che sceglie casualmente un elemento da una lista.
-function randomChoice(collection) {
-  return collection[randomNumber(collection.length)];
-}
-
-// funzione che genera un oggetto "bici"
-function bikeGenerator(
+// funzione che genera un array di oggetti "bici"
+function bikesGenerator(
+  quantity,
+  minWeight = 8,
+  maxWeight = 30,
   names = [
     "Bianchi",
     "Atala",
