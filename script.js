@@ -21,7 +21,7 @@
 
 // funzione che genera un array di oggetti "bici"
 function randomNumber(min = 0, max) {
-  return Math.floor(Math.random() * (max[1] - min[0]) + min[0]);
+  return Math.floor(Math.random() * (max - min) + min);
 }
 
 function bikeGenerator(
