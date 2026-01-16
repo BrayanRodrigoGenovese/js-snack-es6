@@ -40,20 +40,25 @@ function bikesGenerator(
     "Wilier",
     "Olmo",
     "Legnano",
-  ],
-  minWeight = 8,
-  maxWeight = 30
+  ]
 ) {
-  const name = randomChoice(names);
-  const weight = randomNumber(minWeight, maxWeight);
+  // error handling
+  if (quantity > names.length) {
+    throw new Error(`quantity needs to be lower than ${names.length}`);
+  }
 
-  const bike = {
-    name: names,
+  const bikes = [];
+
+  // actual function logic
+  for (let i = 0; i < quantity; i++) {
+    const name = names.splice(randomNumber(names.length), 1).toString();
+    const weight = randomNumber(maxWeight, minWeight);
+    bikes.push({
+      name: name,
     weight: weight,
-    size: size,
-  };
-
-  return bike;
+    });
+  }
+  return bikes;
 }
 
 lightestBike = NaN;
