@@ -55,16 +55,23 @@ function bikesGenerator(
     const weight = randomNumber(maxWeight, minWeight);
     bikes.push({
       name: name,
-    weight: weight,
+      weight: weight,
     });
   }
   return bikes;
 }
 
-lightestBike = NaN;
-for (const b of bikes) {
-  if (condition) {
+// CODICE
+
+let lightestBike = undefined;
+const bikes = bikesGenerator(4);
+console.table(bikes);
+
+for (const bike of bikes) {
+  if (lightestBike === undefined) {
+    lightestBike = bike;
+  } else if (bike.weight < lightestBike.weight) {
+    lightestBike = bike;
   }
 }
-
-console.log();
+console.log(lightestBike);
